@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>백결 치과 | 청담·한남·판교 심미치과, 라미네이트·임플란트</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%27-2 -1 30 32%27%3E%3Cpath d=%27M9 1.5h8v3.2c5.3 1.6 8 5.8 8 10.6 0 6.9-5.4 13.2-12 13.2S1 22.2 1 15.3C1 10.5 3.7 6.3 9 4.7z%27 fill=%27%23f3f4f1%27 stroke=%27%232b4c9b%27 stroke-width=%272%27/%3E%3Cpath d=%27M5.5 16.5c2.2 2.6 4.6 3.8 7.5 3.8s5.3-1.2 7.5-3.8%27 fill=%27none%27 stroke=%27%232b4c9b%27 stroke-width=%272%27/%3E%3C/svg%3E">
 <meta name="description" content="청담·한남·판교 백결 치과. 라미네이트, 올세라믹, 임플란트, 턱관절 진료를 디지털 시안으로 먼저 보여 드리고, 상담부터 관리까지 한 원장이 맡아요.">
 <link rel="canonical" href="https://baekgyeol-dental.pages.dev/">
 <link rel="alternate" hreflang="ko" href="https://baekgyeol-dental.pages.dev/">
@@ -398,14 +399,13 @@ footer a:hover{text-decoration:none;background-position:0 100%;background-size:1
 .why-t>span{display:block;overflow:hidden}
 .why-t>span:first-child{font-weight:800}
 .bowl{position:relative;height:min(64vw,620px);margin:clamp(30px,5vw,60px) auto 0;max-width:1100px;overflow:hidden;touch-action:pan-y}
-.bowl::before{content:"";position:absolute;left:50%;bottom:0;width:min(96%,1060px);aspect-ratio:2/1;transform:translateX(-50%);border:1px solid rgba(232,236,232,.3);border-top:0;border-radius:0 0 999px 999px}
-.bub{position:absolute;left:0;top:0;border-radius:50%;display:grid;place-content:center;text-align:center;background:#dfe3dd;color:#18201e;will-change:transform;user-select:none;padding:8px}
-.bub:nth-child(2){background:#93abea;color:#10182c}
-.bub:nth-child(3){background:#3a4846;color:#e8ece8}
-.bub:nth-child(4){background:#f3f4f1}
-.bub:nth-child(6){background:#5f6b66;color:#f3f4f1}
-.bub b{font-family:var(--serif);font-weight:400;font-size:calc(var(--d,120px) * .32);line-height:1}
-.bub span{font-size:clamp(11px,calc(var(--d,120px) * .1),14px);margin-top:6px;line-height:1.25}
+.bowl canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.bowl.grab canvas{cursor:grab}.bowl.grabbing canvas{cursor:grabbing}
+.why-cap{position:absolute;left:0;top:0;z-index:2;max-width:calc(100% - 16px);padding:9px 16px;border-radius:999px;background:rgba(10,16,15,.74);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(232,236,232,.14);color:#dfe6e2;font-size:14px;line-height:1.4;text-align:center;pointer-events:none;opacity:0;transition:opacity .25s;will-change:transform}
+.why-cap.on{opacity:1}
+.why-cap b{color:#fff;font-weight:700;margin-right:2px}
+.why.nomatter .bowl{display:none}
+.why.nomatter #why-list{position:static!important;width:auto!important;height:auto!important;overflow:visible!important;clip:auto;white-space:normal;margin:40px auto 0!important;padding:0 var(--gut)!important;max-width:1100px;list-style:none;display:grid;gap:10px;color:#cfd8d4}
 .why-hint{text-align:center;font-size:13px;color:#9aa7a1;padding:18px 0 40px}
 /* 마무리 배너 */
 .outro{position:relative;height:120vh;overflow:hidden;display:grid;align-content:center;gap:0;background:#121a19}
@@ -442,6 +442,16 @@ html[lang=ko] .reveal{letter-spacing:-.015em}
 /* 오시는 길 */
 .visit-row{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);margin-bottom:56px;align-items:stretch}
 .visit-row .map{min-height:300px;border-radius:2px}
+.nmap{position:relative;overflow:hidden;background:#1b2624;color:#dfe6e2;display:grid;place-items:center;isolation:isolate}
+.nmap::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(0deg,rgba(232,236,232,.06) 0 1px,transparent 1px 46px),repeating-linear-gradient(90deg,rgba(232,236,232,.06) 0 1px,transparent 1px 46px),radial-gradient(circle at 50% 46%,rgba(147,171,234,.16),transparent 60%)}
+.nmap .map-fb{display:grid;justify-items:center;gap:6px;padding:32px 20px;text-align:center}
+.nmap .map-fb .map-pin{margin-bottom:6px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))}
+.nmap .map-fb b{font-family:var(--serif);font-size:20px;color:#f3f4f1}
+.nmap .map-fb span{font-size:14px;color:#9aa7a1}
+.nmap .map-fb .btn{margin-top:12px}
+.nmap-canvas{position:absolute;inset:0}
+.nmap.live .map-fb{visibility:hidden}
+
 .visit-info h3{font-family:var(--serif);font-size:26px;color:#f3f4f1;margin-bottom:16px}
 .visit-info dl{grid-template-columns:5.5em 1fr;gap:10px 14px;margin:0 0 24px}
 .visit-info .btn{color:#f3f4f1}
@@ -530,8 +540,9 @@ a,button,[role=tab],.seg label{-webkit-tap-highlight-color:transparent;touch-act
   .outro-l{font-size:10.6vw}
   .outro-l.l1{padding-left:var(--gut)}
   .outro-l.l2{padding-right:var(--gut)}
-  /* 숫자 원: 글이 원 안에 들어가게 그릇을 키움 */
-  .bowl{height:122vw}
+  /* 구슬 그릇: 화면 폭에 맞춘 높이 */
+  .bowl{height:84vw}
+  .why-cap{font-size:13px;border-radius:14px;padding:8px 12px}
   .why-t{font-size:12vw}
 }
 </style>
@@ -795,22 +806,16 @@ a,button,[role=tab],.seg label{-webkit-tap-highlight-color:transparent;touch-act
     </div>
   </section>
 
-  <!-- 왜 백결: 숫자 원이 그릇 안으로 떨어져 쌓임 -->
+  <!-- 왜 백결: 세라믹 구슬이 유리 그릇 안으로 떨어져 쌓임 (assets/js/why.js) -->
   <section class="why" id="why">
     <div class="rings" aria-hidden="true"><i></i><i></i></div>
     <div class="wrap">
       <p class="why-q" data-en="Why Baekgyeol?">왜 백결 치과일까요?</p>
       <h2 class="why-t"><span data-en="Fewer teeth touched,">덜 깎고,</span><span data-en="more of you kept.">더 오래 지킵니다</span></h2>
     </div>
-    <div class="bowl" id="bowl" aria-label="백결 치과 숫자로 보기">
-      <div class="bub" data-s="1.15"><b>3</b><span data-en="clinics">곳의 지점</span></div>
-      <div class="bub" data-s="1"><b>3</b><span data-en="lead dentists">명의 원장</span></div>
-      <div class="bub" data-s=".9"><b>4</b><span data-en="fields of care">개 진료 분야</span></div>
-      <div class="bub" data-s="1.05"><b>5</b><span data-en="step visit">단계 진료 과정</span></div>
-      <div class="bub" data-s=".85"><b>6</b><span data-en="digital tools">가지 디지털 장비</span></div>
-      <div class="bub" data-s=".75"><b>1</b><span data-en="doctor per patient">환자당 담당 의사</span></div>
-    </div>
-    <p class="why-hint" data-en="&lt;span class=&quot;hm&quot;&gt;Move your cursor over the circles.&lt;/span&gt;&lt;span class=&quot;ht&quot;&gt;Tap or swipe across the circles.&lt;/span&gt;"><span class="hm">원 위로 마우스를 움직여 보세요.</span><span class="ht">원을 손가락으로 톡 건드려 보세요.</span></p>
+    <div class="bowl" id="bowl"><canvas aria-hidden="true"></canvas><div class="why-cap" aria-hidden="true"></div></div>
+    <p class="sr" data-en="Baekgyeol in numbers">백결 치과 숫자로 보기</p><ul class="sr" id="why-list"><li><b>3</b><span class="l" data-en=" clinics">곳의 지점</span> — <span class="d" data-en="Cheongdam, Hannam and Pangyo share one treatment record">청담·한남·판교 어디서나 같은 진료 기록</span></li><li><b>3</b><span class="l" data-en=" lead dentists">명의 원장</span> — <span class="d" data-en="Three specialists plan complex cases together">분야가 다른 세 원장이 복잡한 치료를 함께 계획해요</span></li><li><b>4</b><span class="l" data-en=" fields of care">개 진료 분야</span> — <span class="d" data-en="Esthetic, implants, prevention, jaw and sleep under one roof">심미·임플란트·예방에 턱관절·수면까지 한곳에서</span></li><li><b>5</b><span class="l" data-en=" step visit">단계 진료 과정</span> — <span class="d" data-en="From consultation to aftercare, always in the same order">상담부터 정기 관리까지 늘 같은 순서로 진행해요</span></li><li><b>6</b><span class="l" data-en=" digital tools">가지 디지털 장비</span> — <span class="d" data-en="Scanner, CBCT and microscope for precise work">구강 스캐너·CBCT·현미경으로 정밀하게 봐요</span></li><li><b>1</b><span class="l" data-en=" doctor per patient">환자당 담당 의사</span> — <span class="d" data-en="The same doctor from first visit to aftercare">첫 상담부터 정기 관리까지 한 의사가 맡아요</span></li></ul>
+    <p class="why-hint" data-en="&lt;span class=&quot;hm&quot;&gt;Grab a marble and throw it.&lt;/span&gt;&lt;span class=&quot;ht&quot;&gt;Tilt your phone.&lt;/span&gt;"><span class="hm">구슬을 잡아 던져 보세요.</span><span class="ht">휴대폰을 기울여 보세요.</span></p>
   </section>
 
   <!-- 진료 과정 (후기 대신) -->
@@ -891,7 +896,7 @@ a,button,[role=tab],.seg label{-webkit-tap-highlight-color:transparent;touch-act
   <div class="wrap">
     <p class="big" data-en="Baekgyeol Dental Atelier">백결 치과</p>
     <div class="visit-row">
-      <div class="map ph dark" role="img" aria-label="지도 자리"><span class="cap"><b>MAP</b><span data-en="Map: embed Naver or Kakao map here">지도 자리: 네이버·카카오 지도 넣는 곳</span></span></div>
+      <div class="map nmap" id="nmap" data-ncp-key="" data-lat="37.3595704" data-lng="127.105399" data-name="네이버 그린팩토리" role="region" aria-label="네이버 지도: 네이버 그린팩토리"><div class="map-fb"><svg class="map-pin" width="28" height="36" viewBox="0 0 28 36" aria-hidden="true"><path d="M14 35s12-11.5 12-21A12 12 0 0 0 2 14c0 9.5 12 21 12 21z" fill="#2b4c9b" stroke="#f3f4f1" stroke-width="2"/><circle cx="14" cy="14" r="4.5" fill="#f3f4f1"/></svg><b data-en="NAVER Green Factory">네이버 그린팩토리</b><span data-en="95 Jeongjail-ro, Bundang-gu, Seongnam-si, Gyeonggi-do">경기 성남시 분당구 정자일로 95</span><a class="btn line" href="https://map.naver.com/p/search/%EB%84%A4%EC%9D%B4%EB%B2%84%20%EA%B7%B8%EB%A6%B0%ED%8C%A9%ED%86%A0%EB%A6%AC" target="_blank" rel="noopener" data-en="Open in Naver Map">네이버 지도에서 보기</a></div></div>
       <div class="visit-info">
         <h3 data-en="Getting to Cheongdam">청담 오시는 길</h3>
         <dl>
@@ -900,7 +905,7 @@ a,button,[role=tab],.seg label{-webkit-tap-highlight-color:transparent;touch-act
           <dt data-en="Lunch">점심시간</dt><dd>13:00–14:00</dd>
           <dt data-en="Closed">휴진</dt><dd data-en="Sundays and public holidays">일요일, 공휴일</dd>
         </dl>
-        <a class="btn line" href="#" data-ph="map" data-en="Open in map app">지도 앱에서 보기</a>
+        <a class="btn line" href="https://map.naver.com/p/search/%EB%84%A4%EC%9D%B4%EB%B2%84%20%EA%B7%B8%EB%A6%B0%ED%8C%A9%ED%86%A0%EB%A6%AC" target="_blank" rel="noopener" data-en="Open in map app">지도 앱에서 보기</a>
       </div>
     </div>
     <div class="cols">
@@ -979,6 +984,8 @@ a,button,[role=tab],.seg label{-webkit-tap-highlight-color:transparent;touch-act
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/lenis@1.3.31/dist/lenis.min.js"></script>
+<script src="assets/js/why.js" defer></script>
+<script src="assets/js/map.js" defer></script>
 <script>
 {
   const $ = s => document.querySelector(s);
@@ -1429,79 +1436,6 @@ a,button,[role=tab],.seg label{-webkit-tap-highlight-color:transparent;touch-act
   }
   typeTick();
 
-  /* 왜 백결: 숫자 원이 반원 그릇 안으로 떨어져 쌓임 (간단한 물리) */
-  const bowl = document.getElementById('bowl');
-  if(bowl){
-    const els = [...bowl.querySelectorAll('.bub')];
-    let W = 0, H = 0, R = 0, cx = 0, cy = 0, bodies = [], running = false, started = false, mouse = null, rest = 0;
-    function layout(){
-      W = bowl.clientWidth; H = bowl.clientHeight;
-      R = Math.min(W * .96, 1060) / 2; cx = W / 2; cy = H - R;
-      const base = W < 640 ? Math.max(40, W * .118) : Math.max(36, Math.min(W * .085, 96));
-      bodies = els.map((el, i) => {
-        const r = base * parseFloat(el.dataset.s || 1);
-        el.style.width = el.style.height = (r * 2) + 'px';
-        el.style.setProperty('--d', (r * 2) + 'px');
-        const old = bodies[i];
-        return {el, r, x: old ? Math.min(Math.max(old.x, r), W - r) : cx + (i - els.length / 2) * r * .9, y: old ? old.y : -r - i * r * 1.6, vx: 0, vy: 0};
-      });
-    }
-    function step(){
-      const g = .55;
-      for(const b of bodies){
-        b.vy += g; b.vx *= .995; b.vy *= .995;
-        if(mouse){
-          const dx = b.x - mouse.x, dy = b.y - mouse.y, d = Math.hypot(dx, dy), m = b.r + 50;
-          if(d < m && d > .01){ const f = (m - d) / m * 2.2; b.vx += dx / d * f; b.vy += dy / d * f; }
-        }
-        b.x += b.vx; b.y += b.vy;
-        if(b.x < b.r){ b.x = b.r; b.vx *= -.4; }
-        if(b.x > W - b.r){ b.x = W - b.r; b.vx *= -.4; }
-        if(b.y > cy){
-          const dx = b.x - cx, dy = b.y - cy, d = Math.hypot(dx, dy), lim = R - b.r;
-          if(d > lim){
-            const nx = dx / d, ny = dy / d;
-            b.x = cx + nx * lim; b.y = cy + ny * lim;
-            const vn = b.vx * nx + b.vy * ny;
-            if(vn > 0){ b.vx -= 1.35 * vn * nx; b.vy -= 1.35 * vn * ny; b.vx *= .92; }
-          }
-        }
-      }
-      for(let k = 0; k < 3; k++){
-        for(let i = 0; i < bodies.length; i++) for(let j = i + 1; j < bodies.length; j++){
-          const a = bodies[i], c = bodies[j];
-          const dx = c.x - a.x, dy = c.y - a.y, d = Math.hypot(dx, dy) || .01, m = a.r + c.r;
-          if(d < m){
-            const nx = dx / d, ny = dy / d, o = (m - d) / 2;
-            a.x -= nx * o; a.y -= ny * o; c.x += nx * o; c.y += ny * o;
-            const rv = (c.vx - a.vx) * nx + (c.vy - a.vy) * ny;
-            if(rv < 0){ const im = -1.3 * rv / 2; a.vx -= im * nx; a.vy -= im * ny; c.vx += im * nx; c.vy += im * ny; }
-          }
-        }
-      }
-    }
-    function draw(){ for(const b of bodies) b.el.style.transform = 'translate(' + (b.x - b.r).toFixed(1) + 'px,' + (b.y - b.r).toFixed(1) + 'px)'; }
-    function loop(){
-      step(); draw();
-      const e = bodies.reduce((s, b) => s + Math.abs(b.vx) + Math.abs(b.vy), 0);
-      rest = e < .6 && !mouse ? rest + 1 : 0;
-      if(rest > 90){ running = false; return; }
-      requestAnimationFrame(loop);
-    }
-    function wake(){ rest = 0; if(!running){ running = true; requestAnimationFrame(loop); } }
-    layout();
-    if(reduce){ for(let i = 0; i < 900; i++) step(); draw(); }
-    else {
-      draw();
-      if('IntersectionObserver' in window) new IntersectionObserver(es => { if(es[0].isIntersecting && !started){ started = true; wake(); } }, {threshold:.35}).observe(bowl);
-      else { started = true; wake(); }
-      bowl.addEventListener('pointermove', e => { const r = bowl.getBoundingClientRect(); mouse = {x: e.clientX - r.left, y: e.clientY - r.top}; if(started) wake(); });
-      bowl.addEventListener('pointerleave', () => { mouse = null; });
-      bowl.addEventListener('pointerdown', e => { const r = bowl.getBoundingClientRect(); mouse = {x: e.clientX - r.left, y: e.clientY - r.top}; if(started) wake(); });
-      for(const ev of ['pointerup', 'pointercancel']) bowl.addEventListener(ev, () => { setTimeout(() => { mouse = null; }, 120); });
-    }
-    addEventListener('resize', () => { layout(); if(reduce){ for(let i = 0; i < 600; i++) step(); draw(); } else wake(); });
-  }
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
