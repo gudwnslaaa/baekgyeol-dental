@@ -110,14 +110,14 @@ header.open .menu-btn span:last-child{transform:translateY(-3.75px) rotate(-45de
 
 /* ---------- 히어로 ---------- */
 .hero{position:relative;height:320vh;background:var(--bg)}
-.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center;background:var(--bg)}
 .jar{--w0:min(34vw,420px);--h0:min(40vw,500px);position:absolute;left:50%;top:50%;
   width:calc(var(--w0) + (100vw - var(--w0)) * var(--p,0));
   height:calc(var(--h0) + (100% - var(--h0)) * var(--p,0));
   border-radius:calc(48% * (1 - var(--p,0))) / calc(44% * (1 - var(--p,0)));
-  transform:translate(-50%,-48%);will-change:width,height}
-.jar .cap{left:50%;right:auto;transform:translateX(-50%);bottom:18px;text-align:center;width:max-content;max-width:80%;opacity:calc(1 - var(--p,0) * 1.4)}
-.jar .cap2{position:absolute;left:var(--gut);bottom:28px;z-index:1;font-size:13px;color:#dfe6e2;opacity:calc(var(--p,0) * 2 - 1)}
+  transform:translate(-50%,calc(-48% - 2% * var(--p,0)));will-change:width,height}
+.jar .cap{left:50%;right:auto;transform:translateX(-50%);bottom:12%;text-align:center;width:max-content;max-width:70%;white-space:normal;text-wrap:balance;opacity:calc(1 - var(--p,0) * 1.4)}
+.jar .cap2{position:absolute;left:var(--gut);bottom:28px;z-index:1;font-size:13px;color:#dfe6e2;opacity:calc((var(--p,0) * 2 - 1) * (1 - var(--q,0) * .4))}
 .hero h1{position:relative;z-index:2;text-align:center;color:#fff;mix-blend-mode:difference;font-size:clamp(46px,9.4vw,150px);line-height:1.02;letter-spacing:-.045em;pointer-events:none}
 .hero h1 span{display:block}
 .hero h1 .l2{font-weight:400}
@@ -308,9 +308,11 @@ header.hide{transform:translateY(-100%)}
 .hero h1>span{overflow:hidden;padding:0 .04em .06em}
 .ch{display:inline-block;font-style:normal;will-change:transform}
 footer .big{overflow:hidden}
-/* 히어로 가로 흐름 문장 */
-.marq{position:absolute;left:0;top:calc(50% - .62em);z-index:2;white-space:nowrap;color:#f3f4f1;font-family:var(--serif);font-weight:400;font-size:clamp(56px,10.5vw,180px);line-height:1.2;letter-spacing:-.045em;opacity:0;pointer-events:none;will-change:transform}
-.jar{transform:translate(-50%,-48%) scale(var(--s,1))}
+/* 히어로 두 번째 문장: 제목이 물러난 자리(정중앙)에 올라옴 */
+.marq{position:absolute;left:var(--gut);right:var(--gut);top:50%;transform:translateY(-50%);z-index:2;margin:0;text-align:center;color:#fff;mix-blend-mode:difference;font-family:var(--serif);font-weight:400;font-size:clamp(30px,5.6vw,92px);line-height:1.15;letter-spacing:-.03em;word-break:keep-all;text-wrap:balance;pointer-events:none}
+.marq .mk{display:block;overflow:hidden;padding:0 .04em .08em}
+.marq .mk>span{display:block;opacity:0;will-change:transform,opacity}
+.jar{transform:translate(-50%,calc(-48% - 2% * var(--p,0))) scale(var(--s,1))}
 /* 자리 표시 확대·호버 */
 .ph{background-size:calc(100% * var(--z,1)) calc(100% * var(--z,1));background-position:center;transition:background-size 1s cubic-bezier(.2,.7,.2,1)}
 .rail article:hover .ph,.doc:hover .ph,.panel figure:hover{--z:1.1}
@@ -488,14 +490,14 @@ dialog[open]{animation:dlg .35s cubic-bezier(.2,.7,.2,1)}
 }
 /* 모바일: 첫 화면 짧게, 의료진 카드 겹쳐 쌓기 */
 @media(max-width:640px){
-  .hero{height:200vh}
+  .hero{height:260vh}
   .band{height:130vh}
   .doc{position:sticky;top:72px;background:var(--bg2);padding:14px 0;border-top:1px solid var(--line)}
   .doc:nth-child(2){top:88px}
   .doc:nth-child(3){top:104px}
   .toast{bottom:84px}
 }
-@media(prefers-reduced-motion:reduce){.ph-bg,.ph img,.ph video{transition:none}dialog[open]{animation:none}}
+@media(prefers-reduced-motion:reduce){.ph-bg,.ph img,.ph video{transition:none}dialog[open]{animation:none}.hero{height:100vh}}
 
 /* ================= 모바일 보정 (원본 비교 후) ================= */
 .wd{display:inline-block;white-space:nowrap}
@@ -579,7 +581,7 @@ a,button,[role=tab],.seg label{-webkit-tap-highlight-color:transparent;touch-act
 <div class="pin">
 <div aria-label="진료실 분위기 영상 자리" class="jar ph dark" role="img">
 <span class="cap"><b>IMG-01</b><span>Video: treatment room loop, 16:9, 10–15 s</span></span>
-<span class="cap2">Natural light, unhurried care.</span>
+<span class="cap2">Sunlit treatment rooms</span>
 </div>
 <h1><span class="sr">Baekgyeol Dental, esthetic dentistry in Cheongdam, Hannam and Pangyo: </span><span>As natural as</span><span class="l2">porcelain.</span></h1>
 <div class="hero-foot">
@@ -593,7 +595,7 @@ a,button,[role=tab],.seg label{-webkit-tap-highlight-color:transparent;touch-act
 </div>
 <p>Esthetic and restorative dentistry, designed around the way you smile.</p>
 </div>
-<p aria-hidden="true" class="marq" id="marq">Unhurried care, lasting smiles.</p>
+<p aria-hidden="true" class="marq" id="marq"><span class="mk"><span>Unhurried care,</span></span><span class="mk"><span>lasting smiles.</span></span></p>
 <span aria-hidden="true" class="scroll-hint"></span>
 </div>
 </section>
@@ -969,8 +971,8 @@ a,button,[role=tab],.seg label{-webkit-tap-highlight-color:transparent;touch-act
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/lenis@1.3.31/dist/lenis.min.js"></script>
-<script src="../assets/js/why.js" defer></script>
-<script src="../assets/js/map.js" defer></script>
+<script src="../assets/js/why.js?v=20261220" defer></script>
+<script src="../assets/js/map.js?v=20261220" defer></script>
 <script>
 {
   const $ = s => document.querySelector(s);
@@ -981,7 +983,6 @@ a,button,[role=tab],.seg label{-webkit-tap-highlight-color:transparent;touch-act
   const hero = $('#top');
   const reveal = $('#reveal');
   const loader = $('#loader');
-  const mq = $('#marq');
   let lenis = null;
   let carePin = null;
 
@@ -1165,6 +1166,7 @@ a,button,[role=tab],.seg label{-webkit-tap-highlight-color:transparent;touch-act
 
     if(window.Lenis){
       lenis = new Lenis({lerp:.09, autoRaf:false});
+      window.__lenis = lenis;
       lenis.on('scroll', ScrollTrigger.update);
       gsap.ticker.add(t => lenis.raf(t * 1000));
       gsap.ticker.lagSmoothing(0);
@@ -1178,21 +1180,18 @@ a,button,[role=tab],.seg label{-webkit-tap-highlight-color:transparent;touch-act
       }));
     }
 
-    /* 첫 화면: 달항아리 창이 커지고, 이어서 큰 문장이 가로로 흐름 */
-    const placeMarq = p => {
-      const b = Math.min(Math.max((p - .42) / .58, 0), 1);
-      gsap.set(mq, {x: (1 - b) * innerWidth - b * mq.offsetWidth, opacity: Math.min(1, b * 6)});
-    };
-    placeMarq(0);
-    ScrollTrigger.create({
-      trigger: hero, start:'top top', end:'bottom bottom', scrub:true,
-      onUpdate: s => {
-        const a = Math.min(s.progress / .45, 1);
-        hero.style.setProperty('--p', (1 - Math.pow(1 - a, 3)).toFixed(4));
-        placeMarq(s.progress);
-      },
-      onRefresh: s => placeMarq(s.progress)
-    });
+    /* 첫 화면: 달항아리 창이 커지고, 제목이 물러난 자리에 두 번째 문장이 올라옴.
+       한 번에 한 문장만 보이게 진행값(0~1)에 구간을 나눔 */
+    const heroLines = $$('.hero h1 > span:not(.sr)');
+    const mqLines = $$('#marq .mk > span');
+    gsap.set(hero, {'--p':0, '--q':0});
+    gsap.set(mqLines, {yPercent:100, opacity:0});
+    gsap.timeline({scrollTrigger:{trigger:hero, start:'top top', end:'bottom bottom', scrub:.6}})
+      .to(hero, {'--p':1, duration:.40, ease:'power3.out'}, 0)                                   /* 0~.40 창이 전체 화면으로 */
+      .to(heroLines, {opacity:0, y:-32, duration:.12, ease:'power2.in', stagger:.02}, .40)        /* .40~.54 제목 퇴장 */
+      .to(mqLines, {yPercent:0, opacity:1, duration:.13, ease:'power3.out', stagger:.03}, .58)    /* .58~.74 두 번째 문장 */
+      .to(hero, {'--q':1, duration:.16, ease:'none'}, .58)                                        /* 캡션 한 단계 낮춤 */
+      .to({}, {duration:.26}, .74);                                                               /* .74~1 유지 */
 
     /* 로딩 → 첫 화면 등장 */
     const heroChars = $$('.hero h1 > span:not(.sr)').flatMap(l => [...chars(l)]);

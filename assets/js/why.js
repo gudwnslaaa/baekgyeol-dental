@@ -558,7 +558,7 @@
     if (loading) return; loading = true;
     if (window.Matter) { boot(); return; }
     const s = document.createElement('script');
-    s.src = scriptSrc ? new URL('matter.min.js', scriptSrc).href : 'assets/js/matter.min.js';
+    s.src = scriptSrc ? new URL('matter.min.js?v=20261220', scriptSrc).href : 'assets/js/matter.min.js';
     s.onload = () => { if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('400 40px ' + serif, '0123456789'), document.fonts.load('500 14px ' + sans, '가')]).catch(() => {}).then(() => { textCache.clear(); boot(); }); else boot(); };
     s.onerror = () => { section.classList.add('nomatter'); };
     document.head.appendChild(s);
