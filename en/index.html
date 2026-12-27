@@ -35,7 +35,7 @@
   "medicalSpecialty": "Dentistry"
 }
 </script>
-<meta content="가상의 심미 치과 '백결 치과'의 포트폴리오용 컨셉 홈페이지입니다. 백자와 청화 푸른색을 모티프로, 달항아리 모양 창이 스크롤에 맞춰 전체 화면 영상으로 커지는 첫 화면, 진료 분야 탭, 장비 슬라이더, 의료진, 진료 과정, 지점 선택 상담 예약 폼으로 이루어진 병원 랜딩 페이지입니다. 사진과 영상 자리는 교체용 회색 박스로 비워 두었고, 비급여 진료비 안내와 개인정보처리방침 창, 지도 자리, 모바일 하단 상담 바, 한국어와 영어 페이지를 갖췄습니다." name="claude:search"/>
+<meta content="가상의 심미 치과 '백결 치과'의 포트폴리오용 컨셉 홈페이지입니다. 백자와 청화 푸른색을 모티프로, 달항아리 모양 창이 스크롤에 맞춰 전체 화면 사진으로 커지는 첫 화면, 진료 분야 탭, 장비 슬라이더, 의료진, 진료 과정, 지점 선택 상담 예약 폼으로 이루어진 병원 랜딩 페이지입니다. 비급여 진료비 안내와 개인정보처리방침 창, 지도 자리, 모바일 하단 상담 바, 한국어와 영어 페이지를 갖췄습니다." name="claude:search"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&amp;display=swap" rel="stylesheet"/>
@@ -105,8 +105,6 @@ header.open .menu-btn span:last-child{transform:translateY(-3.75px) rotate(-45de
   radial-gradient(90% 70% at 70% 30%,rgba(120,150,210,.35),transparent 65%),
   linear-gradient(160deg,#3a4a49,#1c2624 60%,#121a19);color:#dfe6e2}
 .ph::after{content:"";position:absolute;inset:0;opacity:.18;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.ph figcaption,.ph .cap{position:absolute;left:14px;bottom:12px;right:14px;z-index:1;font-size:13px;line-height:1.4;font-weight:500}
-.ph .cap b{display:inline-block;font-size:12px;border:1px solid currentColor;border-radius:4px;padding:1px 6px;margin-right:6px;font-weight:700}
 
 /* ---------- 히어로 ---------- */
 .hero{position:relative;height:320vh;background:var(--bg)}
@@ -116,7 +114,6 @@ header.open .menu-btn span:last-child{transform:translateY(-3.75px) rotate(-45de
   height:calc(var(--h0) + (100% - var(--h0)) * var(--p,0));
   border-radius:calc(48% * (1 - var(--p,0))) / calc(44% * (1 - var(--p,0)));
   transform:translate(-50%,calc(-48% - 2% * var(--p,0)));will-change:width,height}
-.jar .cap{left:50%;right:auto;transform:translateX(-50%);bottom:12%;text-align:center;width:max-content;max-width:70%;white-space:normal;text-wrap:balance;opacity:calc(1 - var(--p,0) * 1.4)}
 .jar .cap2{position:absolute;left:var(--gut);bottom:28px;z-index:1;font-size:13px;color:#dfe6e2;opacity:calc((var(--p,0) * 2 - 1) * (1 - var(--q,0) * .4))}
 .hero h1{position:relative;z-index:2;text-align:center;color:#fff;mix-blend-mode:difference;font-size:clamp(46px,9.4vw,150px);line-height:1.02;letter-spacing:-.045em;pointer-events:none}
 .hero h1 span{display:block}
@@ -360,7 +357,6 @@ footer a:hover{text-decoration:none;background-position:0 100%;background-size:1
 .band{position:relative;height:200vh;background:var(--bg)}
 .band-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}
 .band-media{position:absolute;inset:0;clip-path:inset(var(--bi,0%) calc(var(--bi,0%) * 1.6) var(--bi,0%) calc(var(--bi,0%) * 1.6) round calc(var(--bi,0%) * 2))}
-.band-media .cap{left:var(--gut);bottom:auto;top:96px}
 .band-title{position:relative;z-index:2;text-align:center;color:#f3f4f1;font-size:clamp(44px,8.2vw,140px);line-height:1.04;letter-spacing:-.045em}
 .band-title>span{display:block;overflow:hidden}
 .band-title>span+span{font-weight:400}
@@ -429,8 +425,11 @@ footer a:hover{text-decoration:none;background-position:0 100%;background-size:1
 .ph{background-size:auto;transition:none}
 .ph-bg{position:absolute;inset:0;background:inherit;transform:scale(var(--z,1));transition:transform 1s cubic-bezier(.2,.7,.2,1);will-change:transform}
 .ph img,.ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(var(--z,1));transition:transform 1s cubic-bezier(.2,.7,.2,1)}
-.ph:has(img,video)::after,.ph:has(img,video) .cap{display:none}
-.ph .cap{z-index:2}
+.ph:has(img,video)::after{display:none}
+/* 사진 위 큰 글씨가 읽히게 */
+.jar::before,.band-media::before{content:"";position:absolute;inset:0;z-index:1;background:rgba(12,18,17,.5)}
+@media(max-aspect-ratio:4/5){.jar::before{background:rgba(12,18,17,.68)}}
+.jar img{object-position:54% 50%}.band-media img{object-position:50% 40%}
 /* 한글 타이포 */
 h1,h2,h3{text-wrap:balance}
 p,li,dd{text-wrap:pretty}
@@ -579,9 +578,8 @@ a,button,[role=tab],.seg label{-webkit-tap-highlight-color:transparent;touch-act
 <!-- 히어로: 달항아리 모양 창이 스크롤에 맞춰 전체 화면으로 커짐 -->
 <section aria-label="소개" class="hero" id="top">
 <div class="pin">
-<div aria-label="진료실 분위기 영상 자리" class="jar ph dark" role="img">
-<span class="cap"><b>IMG-01</b><span>Video: treatment room loop, 16:9, 10–15 s</span></span>
-<span class="cap2">Sunlit treatment rooms</span>
+<div class="jar ph dark"><picture><source media="(max-aspect-ratio:4/5)" srcset="../assets/img/img-01-m.webp" width="1000" height="1792"><img src="../assets/img/img-01.webp" srcset="../assets/img/img-01-1200.webp 1200w, ../assets/img/img-01.webp 1920w" sizes="100vw" width="1920" height="1072" alt="A dentist preparing instruments in a treatment room with a tall window and wood cabinets" fetchpriority="high" decoding="async"></picture>
+<span class="cap2">Treatment rooms with a tall window</span>
 </div>
 <h1><span class="sr">Baekgyeol Dental, esthetic dentistry in Cheongdam, Hannam and Pangyo: </span><span>As natural as</span><span class="l2">porcelain.</span></h1>
 <div class="hero-foot">
@@ -606,7 +604,6 @@ a,button,[role=tab],.seg label{-webkit-tap-highlight-color:transparent;touch-act
 <h2>What we hold to</h2>
 <div class="side">
 <figure class="ph" style="margin:0"><img src="../assets/img/img-02.webp" srcset="../assets/img/img-02-800.webp 800w, ../assets/img/img-02.webp 1200w" sizes="(max-width:640px) calc(100vw - 40px), (max-width:980px) 45vw, 340px" width="1200" height="1500" alt="Lead dentist at Baekgyeol Dental (fictional person), black-and-white portrait" style="object-position:50% 22%" loading="lazy" decoding="async">
-<figcaption class="cap"><b>IMG-02</b><span>Photo: lead dentist portrait, B&amp;W, 4:5</span></figcaption>
 </figure>
 <div class="facts">
 <p><b>One dentist from first visit to follow-up.</b> The doctor who plans your treatment sees it through.</p>
@@ -636,7 +633,7 @@ a,button,[role=tab],.seg label{-webkit-tap-highlight-color:transparent;touch-act
 </div>
 <div>
 <div aria-labelledby="t1" class="panel" id="p1" role="tabpanel">
-<figure class="ph" style="margin:0"><img src="../assets/img/img-03.webp" srcset="../assets/img/img-03-800.webp 800w, ../assets/img/img-03.webp 1200w" sizes="(max-width:640px) calc(100vw - 40px), (max-width:980px) 45vw, 30vw" width="1200" height="1600" alt="Close-up of a woman's natural smile" loading="lazy" decoding="async"><figcaption class="cap"><b>IMG-03</b><span>Photo: smile close-up after veneers, 3:4</span></figcaption></figure>
+<figure class="ph" style="margin:0"><img src="../assets/img/img-03.webp" srcset="../assets/img/img-03-800.webp 800w, ../assets/img/img-03.webp 1200w" sizes="(max-width:640px) calc(100vw - 40px), (max-width:980px) 45vw, 30vw" width="1200" height="1600" alt="Close-up of a woman's natural smile" loading="lazy" decoding="async"></figure>
 <div>
 <h3>Esthetic</h3>
 <p>We design the whole smile, from face shape and gum line to how much tooth shows when you laugh.</p>
@@ -650,7 +647,7 @@ a,button,[role=tab],.seg label{-webkit-tap-highlight-color:transparent;touch-act
 </div>
 </div>
 <div aria-labelledby="t2" class="panel" hidden="" id="p2" role="tabpanel">
-<figure class="ph" style="margin:0"><img src="../assets/img/img-04.webp" srcset="../assets/img/img-04-800.webp 800w, ../assets/img/img-04.webp 1200w" sizes="(max-width:640px) calc(100vw - 40px), (max-width:980px) 45vw, 30vw" width="1200" height="1600" alt="Ceramic crown on a titanium implant model" style="object-position:50% 45%" loading="lazy" decoding="async"><figcaption class="cap"><b>IMG-04</b><span>Photo: implant model or surgery room, 3:4</span></figcaption></figure>
+<figure class="ph" style="margin:0"><img src="../assets/img/img-04.webp" srcset="../assets/img/img-04-800.webp 800w, ../assets/img/img-04.webp 1200w" sizes="(max-width:640px) calc(100vw - 40px), (max-width:980px) 45vw, 30vw" width="1200" height="1600" alt="Ceramic crown on a titanium implant model" style="object-position:50% 45%" loading="lazy" decoding="async"></figure>
 <div>
 <h3>Implants &amp; restoration</h3>
 <p>We rebuild missing teeth and a worn bite, putting chewing comfort first and looks right beside it.</p>
@@ -664,7 +661,7 @@ a,button,[role=tab],.seg label{-webkit-tap-highlight-color:transparent;touch-act
 </div>
 </div>
 <div aria-labelledby="t3" class="panel" hidden="" id="p3" role="tabpanel">
-<figure class="ph" style="margin:0"><img src="../assets/img/img-05.webp" srcset="../assets/img/img-05-800.webp 800w, ../assets/img/img-05.webp 1200w" sizes="(max-width:640px) calc(100vw - 40px), (max-width:980px) 45vw, 30vw" width="1200" height="1600" alt="A hygienist checking a patient's teeth in the dental chair" style="object-position:50% 45%" loading="lazy" decoding="async"><figcaption class="cap"><b>IMG-05</b><span>Photo: hygienist at a check-up, 3:4</span></figcaption></figure>
+<figure class="ph" style="margin:0"><img src="../assets/img/img-05.webp" srcset="../assets/img/img-05-800.webp 800w, ../assets/img/img-05.webp 1200w" sizes="(max-width:640px) calc(100vw - 40px), (max-width:980px) 45vw, 30vw" width="1200" height="1600" alt="A hygienist checking a patient's teeth in the dental chair" style="object-position:50% 45%" loading="lazy" decoding="async"></figure>
 <div>
 <h3>Prevention</h3>
 <p>We find problems while they are small and help you keep the teeth you have for longer.</p>
@@ -678,7 +675,7 @@ a,button,[role=tab],.seg label{-webkit-tap-highlight-color:transparent;touch-act
 </div>
 </div>
 <div aria-labelledby="t4" class="panel" hidden="" id="p4" role="tabpanel">
-<figure class="ph" style="margin:0"><img src="../assets/img/img-06.webp" srcset="../assets/img/img-06-800.webp 800w, ../assets/img/img-06.webp 1200w" sizes="(max-width:640px) calc(100vw - 40px), (max-width:980px) 45vw, 30vw" width="1200" height="1600" alt="Side profile of a woman with her eyes closed, showing the jawline" style="object-position:50% 30%" loading="lazy" decoding="async"><figcaption class="cap"><b>IMG-06</b><span>Photo: jaw and profile, soft light, 3:4</span></figcaption></figure>
+<figure class="ph" style="margin:0"><img src="../assets/img/img-06.webp" srcset="../assets/img/img-06-800.webp 800w, ../assets/img/img-06.webp 1200w" sizes="(max-width:640px) calc(100vw - 40px), (max-width:980px) 45vw, 30vw" width="1200" height="1600" alt="Side profile of a woman with her eyes closed, showing the jawline" style="object-position:50% 30%" loading="lazy" decoding="async"></figure>
 <div>
 <h3>Beyond the smile</h3>
 <p>Jaw joints, sleep and facial muscles all shape a smile, so we look at them too.</p>
@@ -696,11 +693,10 @@ a,button,[role=tab],.seg label{-webkit-tap-highlight-color:transparent;touch-act
 </div>
 <p aria-hidden="true" class="care-big" id="careBig"></p>
 </section>
-<!-- 전체 화면 밴드: 영상 창이 열리고 세 단어가 퍼짐 -->
+<!-- 전체 화면 밴드: 사진 창이 열리고 세 단어가 퍼짐 -->
 <section aria-label="디지털 진료" class="band" id="modern">
 <div class="band-pin">
-<div aria-label="디지털 장비 진료 영상 자리" class="band-media ph dark" role="img">
-<span class="cap"><b>IMG-16</b><span>Video: scanner and design screen, full width, 16:9</span></span>
+<div class="band-media ph dark"><picture><source media="(max-aspect-ratio:4/5)" srcset="../assets/img/img-16-m.webp" width="1000" height="1792"><img src="../assets/img/img-16.webp" width="1536" height="952" alt="A dentist studying a 3D tooth scan on a monitor in the clinic" loading="lazy" decoding="async"></picture>
 </div>
 <h2 class="band-title"><span>Precision that looks</span><span>effortless.</span></h2>
 <div aria-hidden="true" class="band-words">
@@ -724,32 +720,32 @@ a,button,[role=tab],.seg label{-webkit-tap-highlight-color:transparent;touch-act
 <div aria-hidden="true" class="vgrid" id="vgrid"><div class="vleft"><p class="vcount" id="vcount">01<small>/ 06</small></p><div class="stage" id="stage"></div></div><div class="vright"><div class="vlistin" id="vlist"></div></div></div>
 <div aria-label="장비 목록, 좌우로 넘겨 보세요" class="rail" id="rail" tabindex="0">
 <article>
-<div class="ph"><img src="../assets/img/img-07.webp" srcset="../assets/img/img-07-800.webp 800w, ../assets/img/img-07.webp 1400w" sizes="(max-width:640px) calc(100vw - 76px), (max-width:866px) 260px, (max-width:1266px) 30vw, 380px" width="1400" height="1050" alt="A dentist scanning a patient's teeth with an intraoral scanner, a 3D model on the monitor behind" loading="lazy" decoding="async"><span class="cap"><b>IMG-07</b><span>Photo: intraoral scanner in use</span></span></div>
+<div class="ph"><img src="../assets/img/img-07.webp" srcset="../assets/img/img-07-800.webp 800w, ../assets/img/img-07.webp 1400w" sizes="(max-width:640px) calc(100vw - 76px), (max-width:866px) 260px, (max-width:1266px) 30vw, 380px" width="1400" height="1050" alt="A dentist scanning a patient's teeth with an intraoral scanner, a 3D model on the monitor behind" loading="lazy" decoding="async"></div>
 <h3>Intraoral scanner</h3>
 <p>A digital impression in minutes, with no impression trays.</p>
 </article>
 <article>
-<div class="ph"><img src="../assets/img/img-08.webp" srcset="../assets/img/img-08-800.webp 800w, ../assets/img/img-08.webp 1400w" sizes="(max-width:640px) calc(100vw - 76px), (max-width:866px) 260px, (max-width:1266px) 30vw, 380px" width="1400" height="1050" alt="A white 3D CBCT dental imaging unit in a treatment room" loading="lazy" decoding="async"><span class="cap"><b>IMG-08</b><span>Photo: CBCT machine</span></span></div>
+<div class="ph"><img src="../assets/img/img-08.webp" srcset="../assets/img/img-08-800.webp 800w, ../assets/img/img-08.webp 1400w" sizes="(max-width:640px) calc(100vw - 76px), (max-width:866px) 260px, (max-width:1266px) 30vw, 380px" width="1400" height="1050" alt="A white 3D CBCT dental imaging unit in a treatment room" loading="lazy" decoding="async"></div>
 <h3>3D CBCT</h3>
 <p>Shows bone and nerves in three dimensions before any implant is planned.</p>
 </article>
 <article>
-<div class="ph"><img src="../assets/img/img-09.webp" srcset="../assets/img/img-09-800.webp 800w, ../assets/img/img-09.webp 1400w" sizes="(max-width:640px) calc(100vw - 76px), (max-width:866px) 260px, (max-width:1266px) 30vw, 380px" width="1400" height="1050" alt="A dentist reviewing a 3D tooth design on a monitor" loading="lazy" decoding="async"><span class="cap"><b>IMG-09</b><span>Image: smile design screen</span></span></div>
+<div class="ph"><img src="../assets/img/img-09.webp" srcset="../assets/img/img-09-800.webp 800w, ../assets/img/img-09.webp 1400w" sizes="(max-width:640px) calc(100vw - 76px), (max-width:866px) 260px, (max-width:1266px) 30vw, 380px" width="1400" height="1050" alt="A dentist reviewing a 3D tooth design on a monitor" loading="lazy" decoding="async"></div>
 <h3>Digital smile design</h3>
 <p>We match your photos and scans so you can see the new smile on your own face.</p>
 </article>
 <article>
-<div class="ph"><img src="../assets/img/img-10.webp" srcset="../assets/img/img-10-800.webp 800w, ../assets/img/img-10.webp 1400w" sizes="(max-width:640px) calc(100vw - 76px), (max-width:866px) 260px, (max-width:1266px) 30vw, 380px" width="1400" height="1050" alt="A chairside milling unit carving a white ceramic block" loading="lazy" decoding="async"><span class="cap"><b>IMG-10</b><span>Photo: milling unit</span></span></div>
+<div class="ph"><img src="../assets/img/img-10.webp" srcset="../assets/img/img-10-800.webp 800w, ../assets/img/img-10.webp 1400w" sizes="(max-width:640px) calc(100vw - 76px), (max-width:866px) 260px, (max-width:1266px) 30vw, 380px" width="1400" height="1050" alt="A chairside milling unit carving a white ceramic block" loading="lazy" decoding="async"></div>
 <h3>Chairside CAD/CAM</h3>
 <p>Some crowns and inlays can be designed and milled in the clinic.</p>
 </article>
 <article>
-<div class="ph"><img src="../assets/img/img-11.webp" srcset="../assets/img/img-11-800.webp 800w, ../assets/img/img-11.webp 1400w" sizes="(max-width:640px) calc(100vw - 76px), (max-width:866px) 260px, (max-width:1266px) 30vw, 380px" width="1400" height="1050" alt="A dentist working through a dental microscope" loading="lazy" decoding="async"><span class="cap"><b>IMG-11</b><span>Photo: dental microscope</span></span></div>
+<div class="ph"><img src="../assets/img/img-11.webp" srcset="../assets/img/img-11-800.webp 800w, ../assets/img/img-11.webp 1400w" sizes="(max-width:640px) calc(100vw - 76px), (max-width:866px) 260px, (max-width:1266px) 30vw, 380px" width="1400" height="1050" alt="A dentist working through a dental microscope" loading="lazy" decoding="async"></div>
 <h3>Dental microscope</h3>
 <p>Magnification for root canals and fine margins.</p>
 </article>
 <article>
-<div class="ph"><img src="../assets/img/img-12.webp" srcset="../assets/img/img-12-800.webp 800w, ../assets/img/img-12.webp 1400w" sizes="(max-width:640px) calc(100vw - 76px), (max-width:866px) 260px, (max-width:1266px) 30vw, 380px" width="1400" height="1050" alt="A dental laser handpiece and instruments on a stone tray" loading="lazy" decoding="async"><span class="cap"><b>IMG-12</b><span>Photo: dental laser</span></span></div>
+<div class="ph"><img src="../assets/img/img-12.webp" srcset="../assets/img/img-12-800.webp 800w, ../assets/img/img-12.webp 1400w" sizes="(max-width:640px) calc(100vw - 76px), (max-width:866px) 260px, (max-width:1266px) 30vw, 380px" width="1400" height="1050" alt="A dental laser handpiece and instruments on a stone tray" loading="lazy" decoding="async"></div>
 <h3>Dental laser</h3>
 <p>Used for gum shaping and some soft-tissue care.</p>
 </article>
@@ -771,7 +767,7 @@ a,button,[role=tab],.seg label{-webkit-tap-highlight-color:transparent;touch-act
 <p class="type"><span class="sr">Our team promises clear explanations, calm care and results that last.</span><span aria-hidden="true">Our team promises <span class="tw" data-words="clear explanations|calm, unhurried care|results that last"></span><i class="caret"></i></span></p>
 <div class="docs">
 <article class="doc">
-<div class="ph"><img src="../assets/img/img-13.webp" srcset="../assets/img/img-13-800.webp 800w, ../assets/img/img-13.webp 1200w" sizes="(max-width:640px) 42vw, (max-width:980px) 45vw, 30vw" width="1200" height="1600" alt="Dr. Seoyun Han, lead dentist at Baekgyeol Dental (fictional person)" style="object-position:50% 25%" loading="lazy" decoding="async"><span class="cap"><b>IMG-13</b><span>Portrait 3:4</span></span></div>
+<div class="ph"><img src="../assets/img/img-13.webp" srcset="../assets/img/img-13-800.webp 800w, ../assets/img/img-13.webp 1200w" sizes="(max-width:640px) 42vw, (max-width:980px) 45vw, 30vw" width="1200" height="1600" alt="Dr. Seoyun Han, lead dentist at Baekgyeol Dental (fictional person)" style="object-position:50% 25%" loading="lazy" decoding="async"></div>
 <div>
 <h3>Dr. Seoyun Han</h3>
 <p class="role">Lead dentist, esthetic restoration</p>
@@ -779,7 +775,7 @@ a,button,[role=tab],.seg label{-webkit-tap-highlight-color:transparent;touch-act
 </div>
 </article>
 <article class="doc">
-<div class="ph"><img src="../assets/img/img-14.webp" srcset="../assets/img/img-14-800.webp 800w, ../assets/img/img-14.webp 1200w" sizes="(max-width:640px) 42vw, (max-width:980px) 45vw, 30vw" width="1200" height="1600" alt="Dr. Dohyun Oh, dentist at Baekgyeol Dental (fictional person)" style="object-position:50% 25%" loading="lazy" decoding="async"><span class="cap"><b>IMG-14</b><span>Portrait 3:4</span></span></div>
+<div class="ph"><img src="../assets/img/img-14.webp" srcset="../assets/img/img-14-800.webp 800w, ../assets/img/img-14.webp 1200w" sizes="(max-width:640px) 42vw, (max-width:980px) 45vw, 30vw" width="1200" height="1600" alt="Dr. Dohyun Oh, dentist at Baekgyeol Dental (fictional person)" style="object-position:50% 25%" loading="lazy" decoding="async"></div>
 <div>
 <h3>Dr. Dohyun Oh</h3>
 <p class="role">Dentist, implants and gum care</p>
@@ -787,7 +783,7 @@ a,button,[role=tab],.seg label{-webkit-tap-highlight-color:transparent;touch-act
 </div>
 </article>
 <article class="doc">
-<div class="ph"><img src="../assets/img/img-15.webp" srcset="../assets/img/img-15-800.webp 800w, ../assets/img/img-15.webp 1200w" sizes="(max-width:640px) 42vw, (max-width:980px) 45vw, 30vw" width="1200" height="1600" alt="Dr. Jae-i Min, dentist at Baekgyeol Dental (fictional person)" style="object-position:50% 25%" loading="lazy" decoding="async"><span class="cap"><b>IMG-15</b><span>Portrait 3:4</span></span></div>
+<div class="ph"><img src="../assets/img/img-15.webp" srcset="../assets/img/img-15-800.webp 800w, ../assets/img/img-15.webp 1200w" sizes="(max-width:640px) 42vw, (max-width:980px) 45vw, 30vw" width="1200" height="1600" alt="Dr. Jae-i Min, dentist at Baekgyeol Dental (fictional person)" style="object-position:50% 25%" loading="lazy" decoding="async"></div>
 <div>
 <h3>Dr. Jae-i Min</h3>
 <p class="role">Dentist, jaw joint and sleep</p>
@@ -826,7 +822,6 @@ a,button,[role=tab],.seg label{-webkit-tap-highlight-color:transparent;touch-act
 <!-- 마무리 배너: 큰 문장이 좌우로 갈라짐 -->
 <section aria-label="마무리" class="outro">
 <div class="outro-media ph dark"><img src="../assets/img/img-17.webp" srcset="../assets/img/img-17-960.webp 960w, ../assets/img/img-17.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Black-and-white photo of a dentist wearing loupes, focused on treatment" loading="lazy" decoding="async">
-<span class="cap"><b>IMG-17</b><span>Photo: dentist at work, B&amp;W, full width</span></span>
 </div>
 <p class="outro-l l1">Only what you need,</p>
 <p class="outro-l l2">a smile that lasts.</p>
@@ -935,7 +930,7 @@ a,button,[role=tab],.seg label{-webkit-tap-highlight-color:transparent;touch-act
 <dialog aria-labelledby="feeT" data-lenis-prevent="" id="dlgFee">
 <div class="dh"><h2 id="feeT">Non-covered treatment fees</h2><button aria-label="닫기" class="x" data-close="" type="button">×</button></div>
 <div class="db">
-<p class="tag">Sample table: replace with the clinic's real fees.</p>
+<p class="tag">Sample prices for this concept, not a real clinic's fees.</p>
 <table>
 <thead><tr><th>Treatment</th><th>Unit</th><th>Fee (KRW)</th></tr></thead>
 <tbody>
@@ -953,7 +948,7 @@ a,button,[role=tab],.seg label{-webkit-tap-highlight-color:transparent;touch-act
 <dialog aria-labelledby="privT" data-lenis-prevent="" id="dlgPriv">
 <div class="dh"><h2 id="privT">Privacy policy</h2><button aria-label="닫기" class="x" data-close="" type="button">×</button></div>
 <div class="db">
-<p class="tag">Template: have the clinic confirm every item before use.</p>
+<p class="tag">Sample policy for this concept site.</p>
 <h3>1. What we collect</h3><p>Name and phone number. Your message, if you write one.</p>
 <h3>2. Why we collect it</h3><p>Only to call you back about your booking.</p>
 <h3>3. How long we keep it</h3><p>1 year from your request, then deleted.</p>
@@ -1370,14 +1365,14 @@ a,button,[role=tab],.seg label{-webkit-tap-highlight-color:transparent;touch-act
     d.addEventListener('click', e => { if(e.target === d || e.target.closest('[data-close]')) d.close(); });
   });
 
-  /* 실제 주소를 넣을 자리 링크 */
+  /* 컨셉 사이트라 연결하지 않은 링크 */
   const toast = $('#toast');
   let tt = 0;
   $$('[data-ph]').forEach(a => a.addEventListener('click', e => {
     e.preventDefault();
     const en = document.documentElement.lang === 'en';
     const name = {kakao: en ? 'KakaoTalk channel' : '카카오톡 채널', naver: en ? 'Naver booking' : '네이버 예약', map: en ? 'map' : '지도'}[a.dataset.ph] || '';
-    toast.textContent = en ? 'Placeholder: add the real ' + name + ' link here.' : name + ' 주소를 넣을 자리예요.';
+    toast.textContent = en ? 'This is a concept site, so ' + name + ' is not connected.' : '컨셉 사이트라 ' + name + (name === '지도' ? '는' : '은') + ' 연결되어 있지 않아요.';
     toast.hidden = false;
     clearTimeout(tt); tt = setTimeout(() => { toast.hidden = true; }, 2200);
   }));
