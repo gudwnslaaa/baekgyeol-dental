@@ -164,11 +164,16 @@
   function buildStatic() {
     const ry = R * .085;
     back = mk(W * dpr, H * dpr); let g = back.getContext('2d'); g.scale(dpr, dpr);
-    // 바닥에 드리운 그릇 그림자
-    g.save(); g.translate(cx, cy + R + 4); g.scale(1, .1);
-    let gr = g.createRadialGradient(0, 0, 0, 0, 0, R * .62);
-    gr.addColorStop(0, 'rgba(0,0,0,.5)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
-    g.fillStyle = gr; g.beginPath(); g.arc(0, 0, R * .62, 0, Math.PI * 2); g.fill(); g.restore();
+    // 바닥에 드리운 그릇 그림자 두 겹: 넓고 옅은 것(빛이 왼쪽 위라 오른쪽으로 치우침) + 닿는 곳의 짧고 진한 것
+    let gr;
+    const pool = (dx, rad, sy, a) => {
+      g.save(); g.translate(cx + dx, cy + R + 3); g.scale(1, sy);
+      gr = g.createRadialGradient(0, 0, 0, 0, 0, rad);
+      gr.addColorStop(0, 'rgba(5,10,9,' + a + ')'); gr.addColorStop(1, 'rgba(5,10,9,0)');
+      g.fillStyle = gr; g.beginPath(); g.arc(0, 0, rad, 0, Math.PI * 2); g.fill(); g.restore();
+    };
+    pool(R * .08, R * .74, .1, .42);
+    pool(R * .015, R * .24, .07, .85);
     // 유리 몸통
     bowlPath(g, R);
     gr = g.createLinearGradient(0, cy - ry, 0, cy + R);
@@ -211,7 +216,7 @@
     // 구슬 바닥 그림자 스프라이트
     shadowSpr = mk(128, 128); g = shadowSpr.getContext('2d');
     gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
-    gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(.55, 'rgba(0,0,0,.45)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    gr.addColorStop(0, 'rgba(5,10,9,1)'); gr.addColorStop(.55, 'rgba(5,10,9,.45)'); gr.addColorStop(1, 'rgba(5,10,9,0)');
     g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
   }
 
@@ -340,8 +345,15 @@
       const h = Math.max(0, fy - (p.y + m.r)), k = Math.max(0, 1 - h / (R * .9));
       if (k <= 0) continue;
       const rx = m.r * (.8 + h / (R * 1.6)), ry = m.r * .17;
-      ctx.globalAlpha = (m.glass ? .22 : .42) * k;
-      ctx.drawImage(shadowSpr, p.x - rx, fy - ry - 2, rx * 2, ry * 2);
+      // 넓고 옅은 그림자: 빛이 왼쪽 위에서 와 오른쪽으로 치우침
+      ctx.globalAlpha = (m.glass ? .2 : .36) * k;
+      ctx.drawImage(shadowSpr, p.x - rx * 1.05 + m.r * .16, fy - ry - 2, rx * 2.1, ry * 2);
+      // 닿는 곳의 짧고 진한 그림자: 바닥에 가까울 때만
+      const c = Math.max(0, 1 - h / (m.r * .5));
+      if (c > 0) {
+        ctx.globalAlpha = (m.glass ? .45 : .8) * c;
+        ctx.drawImage(shadowSpr, p.x - m.r * .34 + m.r * .04, fy - m.r * .1, m.r * .68, m.r * .13);
+      }
       if (m.glass) {
         ctx.globalAlpha = .3 * k; ctx.fillStyle = 'rgb(190,206,255)';
         ctx.beginPath(); ctx.ellipse(p.x + m.r * .12, fy - ry * .6, rx * .28, ry * .4, 0, 0, Math.PI * 2); ctx.fill();
