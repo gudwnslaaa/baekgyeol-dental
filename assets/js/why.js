@@ -137,7 +137,7 @@
     if (textCache.has(key)) return textCache.get(key);
     const r = m.r, [c, g] = spriteCanvas(r), mat = m.mat;
     g.textAlign = 'center'; g.textBaseline = 'middle';
-    const fs = Math.max(9, Math.min(17, r * .165));
+    const fs = W < 640 ? Math.max(9, Math.min(17, r * .165)) : Math.max(12, Math.min(17, r * .2));
     g.font = '500 ' + fs + 'px ' + sans;
     const lines = m.label ? wrapLines(g, m.label, r * 1.42) : [];
     const numSize = r * (lines.length > 1 ? .56 : .62);
