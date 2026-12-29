@@ -221,6 +221,7 @@
   }
 
   /* ---------- 물리 ---------- */
+  const ceil = () => Math.max(10, base * .15);
   function buildWalls() {
     const { Bodies, Composite } = M;
     if (walls.length) Composite.remove(engine.world, walls);
@@ -230,7 +231,7 @@
       const am = Math.PI * (i + .5) / N, len = 2 * rr * Math.sin(Math.PI / (2 * N)) * 1.3 + 2;
       walls.push(Bodies.rectangle(cx + Math.cos(am) * rr, cy + Math.sin(am) * rr, len, t, Object.assign({ angle: am + Math.PI / 2 }, opt)));
     }
-    const top = -base * 2.6;
+    const top = ceil(); // 천장 = 그릇 칸의 위 끝 바로 아래. 던진 구슬이 제목 아래에서 잘려 보이지 않게 한다
     for (const s of [-1, 1]) walls.push(Bodies.rectangle(cx + s * rr, (top + cy) / 2, t, cy - top + 4, opt));
     walls.push(Bodies.rectangle(cx, top - t / 2, 2 * rr + t, t, opt));
     Composite.add(engine.world, walls);
@@ -270,6 +271,10 @@
         if (!m.in) continue;
         const v = m.body.velocity, s = Math.hypot(v.x, v.y);
         if (s > vmax) Body.setVelocity(m.body, { x: v.x / s * vmax, y: v.y / s * vmax });
+        // 빠르게 던져 천장·옆벽을 파고든 구슬은 칸 안으로 되돌린다 (가장자리에서 잘려 보이지 않게)
+        const p = m.body.position, lo = m.r + 2, xl = cx - R + m.r, xr = cx + R - m.r;
+        if (p.y < lo) { Body.setPosition(m.body, { x: p.x, y: lo }); if (m.body.velocity.y < 0) Body.setVelocity(m.body, { x: m.body.velocity.x, y: -m.body.velocity.y * .3 }); }
+        if (p.x < xl || p.x > xr) { Body.setPosition(m.body, { x: Math.min(Math.max(p.x, xl), xr), y: m.body.position.y }); Body.setVelocity(m.body, { x: -m.body.velocity.x * .3, y: m.body.velocity.y }); }
       }
     });
   }
@@ -281,7 +286,7 @@
   }
   function drop(i) {
     const m = marbles[i];
-    place(m, cx + DROPX[i] * R * .9, -m.r - 6);
+    place(m, cx + DROPX[i] * R * .9, ceil() + m.r + 6);
     M.Body.setVelocity(m.body, { x: (Math.random() - .5) * 2, y: 3 });
     M.Body.setAngularVelocity(m.body, (Math.random() - .5) * .2);
     m.t0 = performance.now();
@@ -299,7 +304,7 @@
   function settleNow() {
     marbles.forEach(m => { if (m.in) { M.Composite.remove(engine.world, m.body); m.in = false; } });
     marbles.forEach((m, i) => {
-      place(m, cx + DROPX[i] * R * .9, -m.r - 6);
+      place(m, cx + DROPX[i] * R * .9, ceil() + m.r + 6);
       M.Body.setVelocity(m.body, { x: 0, y: 3 });
       m.t0 = -1e9;
       for (let k = 0; k < 70; k++) M.Engine.update(engine, 1000 / 60);
@@ -311,6 +316,8 @@
 
   /* ---------- 그리기 ---------- */
   const ease = t => 1 - Math.pow(1 - Math.min(Math.max(t, 0), 1), 3);
+  /* 글자는 구슬이 굴러도 뒤집히지 않는다: 회전각 대신 최대 12도쯤의 기울기만 준다 */
+  const tilt = a => Math.sin(a) * .21;
   let scratch = null;
   function drawSprite(spr, x, y, r, s, angle) {
     const half = (r + 3) * s;
@@ -328,10 +335,13 @@
     ctx.save();
     ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.clip();
     ctx.translate(x, y); ctx.scale(-1, -1);
-    ctx.globalAlpha = .9;
+    ctx.globalAlpha *= .9;
     ctx.drawImage(scratch, 0, 0, sw, sw, -r, -r, r * 2, r * 2);
     ctx.restore();
   }
+  const countValue = (m, now) => now - m.t0 >= 900 ? m.n : Math.min(m.n, Math.floor(ease((now - m.t0) / 900) * (m.n + 1)));
+  /* 구슬은 그릇 위 가장자리에서 잘린 채 들어오지 않고, 화면 안에서 옅게 나타나며 떨어진다 */
+  const appear = (m, now) => Math.min(1, Math.max(0, (now - m.t0) / 260));
   function floorY(x) { const dx = x - cx, rr = R - 3; return Math.abs(dx) < rr ? cy + Math.sqrt(rr * rr - dx * dx) : null; }
   function render(now) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -342,7 +352,7 @@
     for (const m of live) {
       const p = m.body.position, fy = floorY(p.x);
       if (fy == null || p.y > fy) continue;
-      const h = Math.max(0, fy - (p.y + m.r)), k = Math.max(0, 1 - h / (R * .9));
+      const h = Math.max(0, fy - (p.y + m.r)), k = Math.max(0, 1 - h / (R * .9)) * appear(m, now);
       if (k <= 0) continue;
       const rx = m.r * (.8 + h / (R * 1.6)), ry = m.r * .17;
       // 넓고 옅은 그림자: 빛이 왼쪽 위에서 와 오른쪽으로 치우침
@@ -363,20 +373,33 @@
     const order = live.slice().sort((a, b) => (a.glass - b.glass) || (a === hover) - (b === hover));
     for (const m of order) {
       const p = m.body.position, s = m.s, r = m.r;
-      const value = now - m.t0 >= 900 ? m.n : Math.min(m.n, Math.floor(ease((now - m.t0) / 900) * (m.n + 1)));
+      const value = countValue(m, now);
+      const a = appear(m, now);
+      if (a <= 0) continue;
+      ctx.globalAlpha = a;
       if (m.glass) {
         if (s !== 1) { ctx.save(); ctx.translate(p.x, p.y); ctx.scale(s, s); ctx.translate(-p.x, -p.y); }
+        // 유리 구슬에 비치는 뒤 풍경은 위아래가 뒤집히므로, 다른 구슬의 글자를 그리기 전에 비춘다
         drawGlassRefraction(p.x, p.y, r);
+        ctx.globalAlpha = a;
         drawSprite(m.sprite, p.x, p.y, r, 1, 0);
-        drawSprite(textSprite(m, value), p.x, p.y, r, 1, m.body.angle);
+        drawSprite(textSprite(m, value), p.x, p.y, r, 1, tilt(m.body.angle));
         drawSprite(m.gloss, p.x, p.y, r, 1, 0);
         if (s !== 1) ctx.restore();
       } else {
         drawSprite(m.sprite, p.x, p.y, r, s, 0);
-        drawSprite(textSprite(m, value), p.x, p.y, r, s, m.body.angle);
-        drawSprite(m.gloss, p.x, p.y, r, s, 0);
       }
     }
+    for (const m of order) {
+      if (m.glass) continue;
+      const a = appear(m, now);
+      if (a <= 0) continue;
+      const p = m.body.position;
+      ctx.globalAlpha = a;
+      drawSprite(textSprite(m, countValue(m, now)), p.x, p.y, m.r, m.s, tilt(m.body.angle));
+      drawSprite(m.gloss, p.x, p.y, m.r, m.s, 0);
+    }
+    ctx.globalAlpha = 1;
     ctx.drawImage(front, 0, 0, W, H);
     placeCaption(now);
   }
@@ -446,12 +469,20 @@
     }
     return best;
   }
+  /* 잡아끄는 구슬이 그릇 칸 밖(제목 아래·옆)으로 나가 잘려 보이지 않게, 끄는 점을 그릇 안으로 묶는다 */
+  function holdInside(pt) {
+    const m = drag.m, b = m.body, pb = drag.c.pointB, c = Math.cos(b.angle), sn = Math.sin(b.angle);
+    const ox = pb.x * c - pb.y * sn, oy = pb.x * sn + pb.y * c, lim = m.r + 3;
+    let x = Math.min(Math.max(pt.x - ox, cx - R + lim), cx + R - lim), y = Math.max(pt.y - oy, lim);
+    if (y > cy) { const dx = x - cx, dy = y - cy, d = Math.hypot(dx, dy), mx = R - lim; if (d > mx) { x = cx + dx / d * mx; y = cy + dy / d * mx; } }
+    drag.c.pointA.x = x + ox; drag.c.pointA.y = y + oy;
+  }
   canvas.addEventListener('pointermove', e => {
     if (!engine) return;
     const pt = local(e);
     if (e.pointerType === 'mouse') {
       pointer = { x: pt.x, y: pt.y, mouse: true };
-      if (drag) { drag.c.pointA.x = pt.x; drag.c.pointA.y = pt.y; }
+      if (drag) holdInside(pt);
       const h = drag ? null : hit(pt);
       if (h !== hover) { hover = h; }
       bowl.classList.toggle('grab', !!h && !reduce);
@@ -597,5 +628,5 @@
   });
 
   /* 검수용: 구슬 위치(화면 좌표) */
-  window.__whyMarbles = () => { const r = canvas.getBoundingClientRect(); return marbles.filter(m => m.in).map(m => ({ x: r.left + m.body.position.x, y: r.top + m.body.position.y, r: m.r })); };
+  window.__whyMarbles = () => { const r = canvas.getBoundingClientRect(); return marbles.filter(m => m.in).map(m => ({ x: r.left + m.body.position.x, y: r.top + m.body.position.y, r: m.r, angle: m.body.angle, drawn: tilt(m.body.angle) })); };
 })();
